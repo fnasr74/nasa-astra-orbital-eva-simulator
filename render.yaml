@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: astra-orbital-eva-os
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python demo2.py
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.14.10
+      - key: ASTRO_AI
+        value: "1"

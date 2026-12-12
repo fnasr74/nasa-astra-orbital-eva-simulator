@@ -22,6 +22,21 @@ If a port is busy, set `PORT`, for example `PORT=8051 python3.14 demo2.py`.
 `PORT=0` (sometimes set by the environment) is ignored and the default port
 is used.
 
+## Deploy on Render (public link)
+
+The repo has a `render.yaml` file. Render reads it and starts the app for you.
+
+1. Sign in at https://dashboard.render.com with your GitHub account.
+2. Click **New → Blueprint** and pick the `nasa-astra-orbital-eva-os` repo.
+3. Click **Apply**. Render builds the app and gives you a public link.
+
+Notes about the free plan:
+
+- The app stops after 15 minutes with no visitors. The next visit takes about
+  one minute to start it again.
+- There is no permanent disk. The database and the incident log start empty
+  after each deploy or restart.
+
 ## Notes
 
 - The 3D astronaut model is downloaded on first run if it is not already
@@ -30,3 +45,5 @@ is used.
 - Incident reports are appended to `astra_incidents.jsonl`.
 - Set `ASTRO_AI=0` to disable the AI health monitor.
 - Set `ASTRO_RAMP_TAU` (seconds) to change how fast physiology ramps up.
+- Set `HOST=0.0.0.0` to let other machines connect. On a cloud host the app
+  does this by itself.

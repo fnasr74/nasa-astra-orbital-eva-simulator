@@ -2987,16 +2987,23 @@ def main():
         port = 8050
     if port <= 0 or port > 65535:
         port = 8050
+    # Cloud hosts (Render, Railway, Fly) must listen on all interfaces.
+    # On your own machine the app stays on loopback only.
+    host = os.getenv("HOST", "").strip()
+    if not host:
+        cloud = any(os.getenv(k) for k in ("RENDER", "RAILWAY_ENVIRONMENT", "FLY_APP_NAME", "DYNO"))
+        host = "0.0.0.0" if cloud else "127.0.0.1"
     try:
-        server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+        server = ThreadingHTTPServer((host, port), Handler)
     except OSError as e:
-        print(f"[ASTRA][ERROR] cannot start server on port {port}: {e}. "
+        print(f"[ASTRA][ERROR] cannot start server on {host}:{port}: {e}. "
               f"Close the other copy of the app or run with PORT=8051", flush=True)
         raise SystemExit(1)
     print("[ASTRA] AI health monitor: " + ("ACTIVE" if AI is not None else f"OFF ({AI_ERR})"), flush=True)
-    url = f"http://127.0.0.1:{port}"
+    url = f"http://{host}:{port}"
     print(f"ASTRA Orbital EVA OS running at {url}", flush=True)
-    threading.Timer(0.7, lambda: webbrowser.open(url)).start()
+    if host in ("127.0.0.1", "localhost"):
+        threading.Timer(0.7, lambda: webbrowser.open(url)).start()
     try:
         server.serve_forever()
     except KeyboardInterrupt:
