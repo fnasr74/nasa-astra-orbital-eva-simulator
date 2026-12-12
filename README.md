@@ -22,18 +22,19 @@ If a port is busy, set `PORT`, for example `PORT=8051 python3.14 demo2.py`.
 `PORT=0` (sometimes set by the environment) is ignored and the default port
 is used.
 
-## Deploy on Render (public link)
+## Deploy on Railway (public link, no card)
 
-The repo has a `render.yaml` file. Render reads it and starts the app for you.
+The repo has a `Procfile`. Railway reads it and starts the app for you.
 
-1. Sign in at https://dashboard.render.com with your GitHub account.
-2. Click **New → Blueprint** and pick the `nasa-astra-orbital-eva-os` repo.
-3. Click **Apply**. Render builds the app and gives you a public link.
+1. Sign in at https://railway.com with your GitHub account.
+2. Click **New Project → Deploy from GitHub repo** and pick the
+   `nasa-astra-orbital-eva-os` repo.
+3. Open the service, click **Settings → Networking → Generate Domain**.
+4. Open the `*.up.railway.app` link that Railway gives you.
 
 Notes about the free plan:
 
-- The app stops after 15 minutes with no visitors. The next visit takes about
-  one minute to start it again.
+- The app sleeps after some minutes with no visitors. The next visit wakes it.
 - There is no permanent disk. The database and the incident log start empty
   after each deploy or restart.
 

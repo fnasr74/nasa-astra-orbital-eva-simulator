@@ -2991,7 +2991,8 @@ def main():
     # On your own machine the app stays on loopback only.
     host = os.getenv("HOST", "").strip()
     if not host:
-        cloud = any(os.getenv(k) for k in ("RENDER", "RAILWAY_ENVIRONMENT", "FLY_APP_NAME", "DYNO"))
+        cloud = any(os.getenv(k) for k in ("RENDER", "RAILWAY_ENVIRONMENT", "RAILWAY_PROJECT_ID",
+                                           "RAILWAY_SERVICE_ID", "FLY_APP_NAME", "DYNO"))
         host = "0.0.0.0" if cloud else "127.0.0.1"
     try:
         server = ThreadingHTTPServer((host, port), Handler)
